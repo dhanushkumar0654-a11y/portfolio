@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engineer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Dhanush.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="ph ph-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <h1 id="hero-name">Loading...</h1>
+                <p class="tagline" id="hero-tagline">Loading...</p>
+                <div class="cta-group">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <button class="btn btn-outline" onclick="document.querySelector('.chat-toggle').click()">Chat with
+                        AI</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About Me</h2>
+                <div id="about-content"></div>
+
+                <div style="margin-top: 3rem;">
+                    <h3>Academic Profile</h3>
+                    <div id="education-content"
+                        style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); margin-top: 1rem;">
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h3>Current Focus</h3>
+                    <ul id="learning-list"
+                        style="list-style-position: inside; color: var(--text-secondary); line-height: 1.8;"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2>Skills</h2>
+                <div class="skills-grid" id="skills-grid"></div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <h2>Featured Projects</h2>
+                <div class="projects-grid" id="projects-grid"></div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    Interested in discussing RAG, LLMs, or Web Development? Reach out!
+                </p>
+                <div class="cta-group">
+                    <a href="#" class="btn btn-primary" id="email-link">Email Me</a>
+                    <a href="#" class="btn btn-outline" id="linkedin-link">LinkedIn</a>
+                    <a href="#" class="btn btn-outline" id="github-link">GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chatbot Overlay -->
+    <div class="chatbot-widget">
+        <div class="chat-window">
+            <div class="chat-header">
+                <span><strong>AI Assistant</strong> (RAG Powered)</span>
+                <button onclick="toggleChat()"
+                    style="background:none;border:none;color:var(--text-primary);cursor:pointer;">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    Hello! I'm trained on this portfolio's data. Ask me about my projects, skills, or experience with
+                    RAG!
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" placeholder="Ask a question..." id="chat-input">
+                <button class="send-btn" id="send-btn">
+                    <i class="ph ph-paper-plane-right"></i>
+                </button>
+            </div>
+        </div>
+        <button class="chat-toggle" onclick="toggleChat()">
+            <i class="ph ph-chat-circle-dots"></i>
+        </button>
+    </div>
+
+    <!-- Load Scripts Sequentially (No Module needed for local file:// support) -->
+    <script src="js/data.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
